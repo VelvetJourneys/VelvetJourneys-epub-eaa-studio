@@ -1050,7 +1050,7 @@
     pro: false,
     freeUsed: 0,
     lang: 'en',
-    theme: 'dark',
+    theme: 'light',
     loaded: null,       // { name, size, b64 }
     audit: null,        // last full audit result
     alts: {},           // resolvedPath -> { alt, decorative }

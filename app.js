@@ -2183,8 +2183,14 @@
       s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
       s.onload = function () {
         try {
-          window.Paddle.Environment.set('live');
-          window.Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN });
+          window.Paddle.Initialize({
+            token: PADDLE_CLIENT_TOKEN,
+            eventCallback: function (ev) {
+              if (ev && ev.name === 'checkout.completed') {
+                showToast('Payment confirmed! Your Pro license key has been emailed to you.');
+              }
+            }
+          });
           resolve(window.Paddle);
         } catch (e) { reject(e); }
       };
@@ -2197,9 +2203,16 @@
       window.location.href = 'legal.html#pricing';
       return;
     }
+    const proModal = $('#pro-modal');
+    if (proModal && proModal.open) proModal.close();
     loadPaddle().then(function () {
       window.Paddle.Checkout.open({
-        items: [{ priceId: PADDLE_PRICE_ID, quantity: 1 }]
+        items: [{ priceId: PADDLE_PRICE_ID, quantity: 1 }],
+        settings: {
+          displayMode: 'overlay',
+          theme: state.theme === 'light' ? 'light' : 'dark',
+          locale: state.lang || 'en'
+        }
       });
     }).catch(function (e) {
       showToast(e && e.message ? e.message : 'Checkout unavailable', true);

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com; style-src 'self' https://cdn.paddle.com; img-src 'self' data: blob:; font-src 'self'; frame-src https://buy.paddle.com https://checkout.paddle.com; connect-src https://checkout-service.paddle.com https://api.paddle.com; base-uri 'none'; object-src 'none'; form-action 'none'" />
+  <title>EPUB Accessibility Studio — EU EAA 2026 Auto-Fixer</title>
+  <meta name="description" content="Free 12-point EAA 2026 / EPUB Accessibility 1.1 audit and one-click EPUB auto-fixer. 100% browser-local, zero uploads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Velvet Studio" />
+  <meta property="og:title" content="EPUB Accessibility Studio — EU EAA 2026 Auto-Fixer" />
+  <meta property="og:description" content="Free EAA 2026 audit + one-click EPUB accessibility auto-fix. 100% browser-local, zero uploads." />
+  <meta property="og:url" content="https://eaa.velvetjourneys.online/" />
+  <meta property="og:image" content="https://eaa.velvetjourneys.online/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EPUB Accessibility Studio — EU EAA 2026 Auto-Fixer" />
+  <meta name="twitter:description" content="Free EAA 2026 audit + one-click EPUB accessibility auto-fix. 100% browser-local." />
+  <meta name="twitter:image" content="https://eaa.velvetjourneys.online/og-preview.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="6" y="4" width="28" height="32" rx="4" stroke="currentColor" stroke-width="2" />
+          <path d="M13 12h14M13 17h14M13 22h9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M22 27l-4 3 4 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-text">
+          <h1 class="app-title" data-i18n="app.title">EPUB Accessibility Studio</h1>
+          <p class="app-subtitle" data-i18n="app.subtitle">EU EAA 2026 · EPUB Accessibility 1.1 (WCAG 2.1 AA)</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <span class="pill pill-local" data-i18n="topbar.local">100% Browser-Local · Zero Upload</span>
+        <span class="pill pill-quota" id="quota-pill" data-i18n="topbar.quotaFree">Free Fixes: 1 / 1 left</span>
+        <button class="btn btn-primary" id="pro-btn" data-i18n="topbar.pro">Unlock Pro ($39)</button>
+        <select class="select" id="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+          <option value="es">ES</option>
+          <option value="it">IT</option>
+          <option value="pl">PL</option>
+        </select>
+        <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="currentColor" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Tabs">
+    <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-audit" data-tab="audit" id="tab-audit" data-i18n="tab.audit">EAA 2026 Auditor &amp; Auto-Fixer</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-structure" data-tab="structure" id="tab-structure" data-i18n="tab.structure">Structure, Headings &amp; Contrast Audit</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-onix" data-tab="onix" id="tab-onix" data-i18n="tab.onix">ONIX 3.0 &amp; EU Statement Kit</button>
+  </nav>
+
+  <main class="layout">
+    <!-- ================= TAB 1: Auditor & Auto-Fixer ================= -->
+    <section class="tabpanel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit">
+      <div class="columns">
+        <div class="col-left">
+          <div class="card">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload EPUB">
+              <svg class="dropzone-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <path d="M22 30V14M22 14l-7 7M22 14l7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M8 28v5a4 4 0 004 4h20a4 4 0 004-4v-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <div class="dropzone-title" data-i18n="drop.title">Drop your .epub here or click to browse</div>
+              <div class="dropzone-sub" data-i18n="drop.sub">Single file (Free) · Batch up to 200 EPUBs (Pro)</div>
+            </div>
+            <input type="file" id="file-input" accept=".epub,application/epub+zip" hidden />
+            <input type="file" id="file-input-batch" accept=".epub,application/epub+zip" multiple hidden />
+            <div class="demo-buttons">
+              <button class="btn btn-secondary" id="demo-fail" data-i18n="drop.demoFail">Load Non-Compliant EPUB 3 Demo</button>
+              <button class="btn btn-secondary" id="demo-pass" data-i18n="drop.demoPass">Load Compliant EPUB 3 Demo</button>
+            </div>
+            <div class="filebar" id="filebar" hidden>
+              <span class="filebar-name" id="filebar-name"></span>
+              <span class="filebar-size" id="filebar-size"></span>
+              <button class="btn btn-ghost btn-sm" id="filebar-clear" data-i18n="drop.clear">Clear</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="section-headline" data-i18n="audit.headline">12-Point EAA 2026 Audit</h2>
+            <div class="checks" id="checks"></div>
+          </div>
+
+          <div class="card" id="alt-editor-card" hidden>
+            <h2 class="card-title" data-i18n="alt.headline">Image Alt-Text Editor</h2>
+            <p class="card-desc" data-i18n="alt.desc">Preview and edit alt-text for every image. Changes are written into the fixed EPUB.</p>
+            <div class="button-row">
+              <span class="pill" id="alt-count" aria-live="polite"></span>
+              <button class="btn btn-secondary btn-sm" id="alt-mark-decorative" data-i18n="alt.markAllDecorative">Mark all remaining as decorative</button>
+            </div>
+            <div class="alt-rows" id="alt-rows"></div>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <div class="card">
+            <h2 class="card-title" data-i18n="config.headline">Auto-Fix Configuration</h2>
+            <p class="card-desc" data-i18n="config.desc">Sensible EAA 2026 defaults are pre-filled.</p>
+
+            <div class="field mt-16">
+              <label class="field-label" for="cfg-lang" data-i18n="config.lang">Document Language</label>
+              <input class="input" id="cfg-lang" type="text" maxlength="16" value="en" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="cfg-conformance" data-i18n="config.conformance">Conformance Level</label>
+              <select class="select" id="cfg-conformance">
+                <option value="EPUB Accessibility 1.1 - WCAG 2.1 Level AA" selected>EPUB Accessibility 1.1 - WCAG 2.1 Level AA</option>
+                <option value="EPUB Accessibility 1.1 - WCAG 2.1 Level A">EPUB Accessibility 1.1 - WCAG 2.1 Level A</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" data-i18n="config.hazards">Hazards</label>
+              <div class="checkbox-row">
+                <label class="checkbox"><input type="checkbox" id="cfg-hazard-none" checked /><span data-i18n="config.hazardNone">none (no known hazards)</span></label>
+                <label class="checkbox"><input type="checkbox" id="cfg-hazard-flash" /><span data-i18n="config.hazardFlash">noFlashingHazard</span></label>
+                <label class="checkbox"><input type="checkbox" id="cfg-hazard-motion" /><span data-i18n="config.hazardMotion">noMotionSimulationHazard</span></label>
+                <label class="checkbox"><input type="checkbox" id="cfg-hazard-sound" /><span data-i18n="config.hazardSound">noSoundHazard</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="cfg-summary" data-i18n="config.summary">Accessibility Summary</label>
+              <textarea class="textarea" id="cfg-summary"></textarea>
+            </div>
+            <div class="field">
+              <label class="field-label" for="cfg-certified" data-i18n="config.certified">Certified By (Optional)</label>
+              <input class="input" id="cfg-certified" type="text" placeholder="Publisher name" />
+            </div>
+
+            <div class="checkbox-row">
+              <label class="checkbox"><input type="checkbox" id="cfg-fix-lang" checked /><span data-i18n="config.fixLang">Auto-fix missing xml:lang / lang on all XHTML spine files</span></label>
+              <label class="checkbox"><input type="checkbox" id="cfg-fix-title" checked /><span data-i18n="config.fixTitle">Auto-fill empty &lt;title&gt; elements from headings / dc:title</span></label>
+              <label class="checkbox"><input type="checkbox" id="cfg-fix-roles" checked /><span data-i18n="config.fixRoles">Add DPUB-ARIA roles (doc-toc / doc-chapter) &amp; fix heading order</span></label>
+              <label class="checkbox"><input type="checkbox" id="cfg-fix-alt" checked /><span data-i18n="config.fixAlt">Apply edited image alt-texts &amp; decorative roles</span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="result-strip" id="result-strip" hidden>
+              <span class="result-badge fail" id="result-before">Before: FAIL (0/12)</span>
+              <span class="result-arrow">→</span>
+              <span class="result-badge pass" id="result-after">After: PASS (12/12)</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="fix-btn" data-i18n="config.fixBtn">Auto-Fix &amp; Download EPUB 3</button>
+            <div id="batch-progress" class="mt-14" hidden>
+              <div class="progress"><div class="progress-fill" id="batch-fill"></div></div>
+              <div class="progress-label" id="batch-label"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: Structure Audit ================= -->
+    <section class="tabpanel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure" hidden>
+      <div class="card">
+        <h2 class="section-headline" data-i18n="struct.headings">Heading Tree Outline</h2>
+        <p class="card-desc" data-i18n="struct.headingsDesc">Skipped levels (h1 → h3) are highlighted in amber.</p>
+        <div class="outline mt-14" id="heading-tree"></div>
+      </div>
+      <div class="card mt-24">
+        <h2 class="section-headline" data-i18n="struct.tables">Tables &amp; Links Audit</h2>
+        <div id="tables-links" class="mt-14"></div>
+      </div>
+      <div class="card mt-24">
+        <h2 class="section-headline" data-i18n="struct.css">CSS Zoom / Transformability Check</h2>
+        <div id="css-zoom" class="mt-14"></div>
+      </div>
+      <div class="card mt-24">
+        <h2 class="section-headline" data-i18n="struct.export">Export Audit Report</h2>
+        <div class="button-row">
+          <button class="btn btn-secondary" id="export-json" data-i18n="struct.exportJson">Download JSON</button>
+          <button class="btn btn-secondary" id="export-txt" data-i18n="struct.exportTxt">Download TXT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: ONIX + Statement ================= -->
+    <section class="tabpanel" id="panel-onix" role="tabpanel" aria-labelledby="tab-onix" hidden>
+      <div class="card">
+        <h2 class="section-headline" data-i18n="onix.headline">ONIX 3.0 Code 196 XML Generator</h2>
+        <p class="card-desc" data-i18n="onix.desc">Maps audited accessibility features to official EDItEUR ONIX Code List 196. Ready for Tolino, Libri, KNV, PublishDrive, Ingram.</p>
+        <div id="onix-codes" class="mt-14"></div>
+        <div class="field mt-16">
+          <label class="field-label" for="onix-output" data-i18n="onix.output">ONIX XML</label>
+          <textarea class="output" id="onix-output" readonly></textarea>
+        </div>
+        <div class="button-row">
+          <button class="btn btn-primary" id="onix-copy" data-i18n="onix.copy">Copy ONIX XML</button>
+          <button class="btn btn-secondary" id="onix-download" data-i18n="onix.download">Download onix-196-snippet.xml</button>
+        </div>
+      </div>
+
+      <div class="card mt-24">
+        <h2 class="section-headline" data-i18n="stmt.headline">EU EAA Public Accessibility Statement Generator</h2>
+        <p class="card-desc" data-i18n="stmt.desc">Directive (EU) 2019/882 (EAA) + German BFSG. All inputs are stripped of CR/LF and HTML-escaped.</p>
+        <div class="field mt-16">
+          <label class="field-label" for="stmt-publisher" data-i18n="stmt.publisher">Publisher Name</label>
+          <input class="input" id="stmt-publisher" type="text" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="stmt-website" data-i18n="stmt.website">Website URL</label>
+          <input class="input" id="stmt-website" type="text" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="stmt-email" data-i18n="stmt.email">Support Email</label>
+          <input class="input" id="stmt-email" type="text" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="stmt-title" data-i18n="stmt.title">Book / Catalog Title</label>
+          <input class="input" id="stmt-title" type="text" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="stmt-output" data-i18n="stmt.output">accessibility.html</label>
+          <textarea class="output" id="stmt-output" readonly></textarea>
+        </div>
+        <div class="button-row">
+          <button class="btn btn-primary" id="stmt-copy" data-i18n="stmt.copy">Copy</button>
+          <button class="btn btn-secondary" id="stmt-download" data-i18n="stmt.download">Download accessibility.html</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://destinations.velvetjourneys.online/work-with-me/" target="_blank" rel="noopener">Velvet Studio</a>
+        <a href="https://tdmrep.velvetjourneys.online/" target="_blank" rel="noopener">TDMRep AI Opt-Out Studio</a>
+        <a href="https://velvetjourneys.github.io/kdp-preflight-inspector/" target="_blank" rel="noopener">KDP Pre-Flight Inspector</a>
+        <a href="https://velvetjourneys.github.io/amazon-aplus-simulator/" target="_blank" rel="noopener">Amazon A+ Mobile Simulator</a>
+        <a href="https://velvetjourneys.github.io/amazon-listing-suppression-guard/" target="_blank" rel="noopener">Amazon Listing Suppression Guard</a>
+        <a href="legal.html#pricing" data-i18n="footer.pricing">Pricing</a>
+        <a href="legal.html#terms" data-i18n="footer.terms">Terms</a>
+        <a href="legal.html#privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="legal.html#refund" data-i18n="footer.refund">Refund</a>
+      </div>
+      <div class="footer-legal">© 2026 Velvet Studio · Abduraman Umerov · All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="limit-modal">
+    <div class="modal-title" data-i18n="limit.title">Free fix limit reached</div>
+    <div class="modal-body" data-i18n="limit.body">You've used your 1 free fix. Unlock unlimited fixes + batch ZIP (up to 200 EPUBs) + ONIX 3.0 export with a one-time Pro license.</div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="limit-close" data-i18n="limit.close">Later</button>
+      <button class="btn btn-primary" id="limit-unlock" data-i18n="limit.unlock">Unlock Pro ($39)</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="pro-modal">
+    <div class="modal-title" data-i18n="pro.title">Activate Pro License</div>
+    <div class="modal-body" data-i18n="pro.body">Paste your license key (EAA-PRO-XXXX-0001-XXXX) or buy a one-time lifetime Pro license.</div>
+    <div class="field">
+      <label class="field-label" for="license-input" data-i18n="pro.licenseLabel">License key</label>
+      <input class="input mono-input" id="license-input" type="text" placeholder="EAA-PRO-XXXX-0001-XXXX" autocomplete="off" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="license-close" data-i18n="pro.close">Cancel</button>
+      <button class="btn btn-secondary" id="license-buy" data-i18n="pro.buy">Buy ($39)</button>
+      <button class="btn btn-primary" id="license-activate" data-i18n="pro.activate">Activate</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

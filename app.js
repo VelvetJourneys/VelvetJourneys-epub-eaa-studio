@@ -113,9 +113,28 @@
     const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
     return new Uint8Array(await new Response(stream).arrayBuffer());
   }
-  async function decompressRaw(bytes, expectedSize) {
+  async function decompressRaw(bytes) {
+    // Capped streaming decompression. A hostile archive can lie in its Central
+    // Directory (declare a tiny uncompressedSize) while the deflate stream
+    // actually expands to gigabytes; without a cap, DecompressionStream would
+    // balloon memory and crash the tab. Stream-read and abort past the cap.
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-    const out = new Uint8Array(await new Response(stream).arrayBuffer());
+    const reader = stream.getReader();
+    const chunks = [];
+    let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_UNCOMPRESSED) {
+        try { await reader.cancel(); } catch (e) { /* ignore */ }
+        throw Object.assign(new Error('Entry too large'), { code: 'zipBomb' });
+      }
+      chunks.push(value);
+    }
+    const out = new Uint8Array(total);
+    let w = 0;
+    for (const c of chunks) { out.set(c, w); w += c.byteLength; }
     return out;
   }
 
@@ -194,9 +213,14 @@
     const count = dv.getUint16(eocd + 10, true);
     if (count > MAX_ZIP_ENTRIES) throw Object.assign(new Error('Too many entries'), { code: 'zipBomb' });
     const cdOffset = dv.getUint32(eocd + 16, true);
+    if (cdOffset > bytes.length) throw new Error('Corrupt ZIP central directory offset');
     const entries = [];
     let p = cdOffset;
     for (let i = 0; i < count; i++) {
+      // Bounds-check every central-directory record before any DataView read so
+      // a malformed offset throws a clean, localizable error instead of a raw
+      // RangeError (still caught upstream, but not a friendly message).
+      if (p + 46 > bytes.length) throw new Error('Corrupt ZIP central directory');
       if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('Corrupt ZIP central directory');
       const method = dv.getUint16(p + 10, true);
       const flags = dv.getUint16(p + 8, true);
@@ -207,6 +231,7 @@
       const extraLen = dv.getUint16(p + 30, true);
       const commentLen = dv.getUint16(p + 32, true);
       const localOffset = dv.getUint32(p + 42, true);
+      if (p + 46 + nameLen + extraLen + commentLen > bytes.length) throw new Error('Corrupt ZIP central directory');
       const name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nameLen));
       entries.push({ name, method, flags, crc, compSize, uncompSize, localOffset });
       p += 46 + nameLen + extraLen + commentLen;
@@ -217,11 +242,14 @@
   function readEntryRaw(zip, entry) {
     const dv = new DataView(zip.bytes.buffer, zip.bytes.byteOffset, zip.bytes.byteLength);
     const lp = entry.localOffset;
+    if (lp < 0 || lp + 30 > zip.bytes.length) throw new Error('Corrupt ZIP local header: ' + entry.name);
     if (dv.getUint32(lp, true) !== 0x04034b50) throw new Error('Corrupt ZIP local header: ' + entry.name);
     const lNameLen = dv.getUint16(lp + 26, true);
     const lExtraLen = dv.getUint16(lp + 28, true);
     const dataStart = lp + 30 + lNameLen + lExtraLen;
-    return zip.bytes.subarray(dataStart, dataStart + entry.compSize);
+    const dataEnd = dataStart + entry.compSize;
+    if (dataEnd > zip.bytes.length) throw new Error('Corrupt ZIP data: ' + entry.name);
+    return zip.bytes.subarray(dataStart, dataEnd);
   }
 
   async function readEntryBytes(zip, name) {
@@ -230,7 +258,7 @@
     if (entry.uncompSize > MAX_UNCOMPRESSED) throw Object.assign(new Error('Entry too large'), { code: 'zipBomb' });
     const raw = readEntryRaw(zip, entry);
     if (entry.method === 0) return raw.slice();
-    if (entry.method === 8) return decompressRaw(raw, entry.uncompSize);
+    if (entry.method === 8) return decompressRaw(raw);
     throw new Error('Unsupported compression method ' + entry.method);
   }
   async function readEntryText(zip, name) {
@@ -248,7 +276,11 @@
       if (e.store) {
         method = 0; flags = 0; data = e.data; crc = crc32(e.data); compSize = data.length; uncompSize = data.length;
       } else if (e.raw) {
-        method = e.method; flags = e.flags || 0; data = e.raw; crc = e.crc; compSize = e.compSize; uncompSize = e.uncompSize;
+        // Re-emit an untouched entry byte-for-byte, but clear the ZIP data
+        // descriptor flag (bit 3, 0x0008): we write real crc/sizes into the
+        // local header and append no descriptor record, so leaving bit 3 set
+        // would corrupt the archive for strict readers (EPUBCheck, unzip).
+        method = e.method; flags = (e.flags || 0) & ~0x0008; data = e.raw; crc = e.crc; compSize = e.compSize; uncompSize = e.uncompSize;
       } else {
         method = 8; flags = 0x0800; const comp = await compressRaw(e.data); data = comp;
         crc = crc32(e.data); compSize = comp.length; uncompSize = e.data.length;
@@ -1303,10 +1335,14 @@
         if (imgAbs !== null) result.images.push({ chapter: absPath, file: imgAbs, src: src, alt: hasAlt ? alt : '', decorative: decorative, hasAlt: hasAlt });
       }
 
-      // headings
-      const headings = elsByLocal(doc.body || doc, 'h1').concat(
-        elsByLocal(doc.body || doc, 'h2'), elsByLocal(doc.body || doc, 'h3'),
-        elsByLocal(doc.body || doc, 'h4'), elsByLocal(doc.body || doc, 'h5'), elsByLocal(doc.body || doc, 'h6'));
+      // headings — scan in document order (single traversal). Concatenating by
+      // level (all h1s, then all h2s, …) would mis-detect skipped levels and
+      // garble the Tab 2 outline. XML documents have no `.body` property, so
+      // locate the <body> element by local name and fall back to the root.
+      const headingRoot = elsByLocal(doc, 'body')[0] || doc.documentElement;
+      const headings = [];
+      const allEls = headingRoot.getElementsByTagName('*');
+      for (let i = 0; i < allEls.length; i++) if (headingLevel(allEls[i])) headings.push(allEls[i]);
       let prev = 0;
       for (const h of headings) {
         const lvl = headingLevel(h);
@@ -1556,11 +1592,10 @@
 
       const docImgs = elsByLocal(doc, 'img');
       if (docImgs.length) hasImages = true;
-      if (config.fixAlt) {
-        for (const img of docImgs) {
-          const src = img.getAttribute('src') || '';
-          const imgAbs = resolveImagePath(absPath, src);
-          if (imgAbs === null) continue;
+      for (const img of docImgs) {
+        const src = img.getAttribute('src') || '';
+        const imgAbs = resolveImagePath(absPath, src);
+        if (config.fixAlt && imgAbs !== null) {
           const entry = (config.alts || {})[imgAbs];
           if (entry) {
             if (entry.decorative) {
@@ -1569,14 +1604,16 @@
             } else {
               img.setAttribute('alt', entry.alt || '');
               if (img.getAttribute('role') === 'presentation') img.removeAttribute('role');
-              if (entry.alt && entry.alt.trim()) hasAlts = true;
             }
             changed = true;
-          } else {
-            const alt = img.getAttribute('alt');
-            if (alt && alt.trim()) hasAlts = true;
           }
         }
+        // Reflect the FINAL image state so schema:accessibilityFeature
+        // "alternativeText" stays correct even when fixAlt is off (original
+        // alt text is preserved untouched in that case).
+        const finalAlt = (img.getAttribute('alt') || '').trim();
+        const decorativeNow = img.getAttribute('role') === 'presentation' || img.getAttribute('aria-hidden') === 'true';
+        if (finalAlt && !decorativeNow) hasAlts = true;
       }
 
       if (changed) {
@@ -1824,6 +1861,7 @@
       input.type = 'text';
       input.value = img.alt || '';
       input.setAttribute('placeholder', L('alt.altPlaceholder'));
+      input.setAttribute('data-i18n-placeholder', 'alt.altPlaceholder');
       input.classList.add('alt-input');
       input.addEventListener('input', function () {
         const entry = state.alts[img.file] || { alt: '', decorative: false };
@@ -1849,7 +1887,9 @@
       });
       input.disabled = cb.checked;
       decorativeLabel.appendChild(cb);
-      decorativeLabel.appendChild(el('span', null, L('alt.decorative')));
+      const decoText = el('span', null, L('alt.decorative'));
+      decoText.setAttribute('data-i18n', 'alt.decorative');
+      decorativeLabel.appendChild(decoText);
       meta.appendChild(input);
       meta.appendChild(decorativeLabel);
       row.appendChild(thumb);
@@ -2280,8 +2320,12 @@
     // dropzone + file input
     const dropzone = $('dropzone');
     const fileInput = $('file-input');
-    dropzone.addEventListener('click', function () { fileInput.click(); });
-    dropzone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+    const fileInputBatch = $('file-input-batch');
+    // Pro users get the multi-file picker ("Batch up to 200 EPUBs"); Free users
+    // get the single-file picker. Both inputs feed the same handleFiles() path.
+    const picker = function () { return state.pro ? fileInputBatch : fileInput; };
+    dropzone.addEventListener('click', function () { picker().click(); });
+    dropzone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); picker().click(); } });
     dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('dragover'); });
     dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('dragover'); });
     dropzone.addEventListener('drop', function (e) {
@@ -2289,6 +2333,7 @@
       handleFiles(e.dataTransfer.files);
     });
     fileInput.addEventListener('change', function () { handleFiles(fileInput.files); fileInput.value = ''; });
+    fileInputBatch.addEventListener('change', function () { handleFiles(fileInputBatch.files); fileInputBatch.value = ''; });
 
     // demo buttons
     $('demo-fail').addEventListener('click', async function () {
@@ -2349,8 +2394,9 @@
   }
 
   async function handleFiles(files) {
-    const list = Array.prototype.slice.call(files).filter(function (f) { return /\.epub$/i.test(f.name); });
+    let list = Array.prototype.slice.call(files).filter(function (f) { return /\.epub$/i.test(f.name); });
     if (list.length === 0) { showToast(L('msg.invalidEpub'), true); return; }
+    if (list.length > 200) list = list.slice(0, 200); // Pro batch ceiling (matches UI copy)
     if (list.length > 1 && !state.pro) {
       showToast(L('topbar.quotaFree').replace('{left}', Math.max(0, FREE_TOTAL - state.freeUsed)).replace('{total}', FREE_TOTAL) + ' — Pro ' + L('config.fixBtn'), true);
       return;

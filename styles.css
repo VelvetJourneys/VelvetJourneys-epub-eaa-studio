@@ -30,7 +30,6 @@
   --pass-border: rgba(52, 211, 153, 0.45);
   --warn-border: rgba(251, 191, 36, 0.45);
   --fail-border: rgba(248, 113, 113, 0.45);
-  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.36);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
   --mono: "Cascadia Code", Consolas, "SF Mono", monospace;
@@ -61,7 +60,6 @@
   --pass-border: rgba(4, 120, 87, 0.40);
   --warn-border: rgba(180, 83, 9, 0.40);
   --fail-border: rgba(185, 28, 28, 0.40);
-  --shadow-card: 0 10px 28px rgba(22, 24, 29, 0.07), 0 1px 3px rgba(22, 24, 29, 0.04);
 }
 
 /* ---- Reset / base ------------------------------------------------------- */
@@ -147,7 +145,7 @@ code, .mono {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 9999px;
+  border-radius: 0;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
@@ -168,7 +166,7 @@ code, .mono {
   gap: 8px;
   min-height: 44px;
   padding: 10px 18px;
-  border-radius: 10px;
+  border-radius: 2px;
   border: 1px solid transparent;
   font-size: 15px;
   font-weight: 600;
@@ -185,7 +183,8 @@ code, .mono {
 .btn:focus-visible {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .btn:active { transform: scale(0.97); }
 
@@ -219,7 +218,7 @@ code, .mono {
 .select {
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 10px;
+  border-radius: 2px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
@@ -232,7 +231,8 @@ code, .mono {
 .select:focus-visible {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ---- Tabs --------------------------------------------------------------- */
@@ -270,7 +270,8 @@ code, .mono {
   border-radius: 2px 2px 0 0;
   background: var(--accent);
 }
-.tab:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.tab:focus-visible { outline: none; outline: 2px solid var(--accent);
+  outline-offset: -2px; }
 
 /* ---- Layout / cards ----------------------------------------------------- */
 .layout { max-width: 1240px; margin: 0 auto; padding: 24px; }
@@ -286,7 +287,7 @@ code, .mono {
 .card, .panel-block {
   background: var(--surface-1);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 24px;
   transition: border-color 170ms var(--ease), background 170ms var(--ease);
 }
@@ -329,7 +330,7 @@ code, .mono {
   gap: 12px;
   padding: 40px 24px;
   border: 2px dashed var(--border);
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--surface-2);
   cursor: pointer;
   text-align: center;
@@ -339,7 +340,8 @@ code, .mono {
   border-color: var(--accent);
   border-style: solid;
 }
-.dropzone:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.dropzone:focus-visible { outline: none; border-color: var(--accent); outline: 2px solid var(--accent);
+  outline-offset: 2px; }
 .dropzone-icon { width: 44px; height: 44px; color: var(--accent); }
 .dropzone-title { font-size: 16px; font-weight: 600; color: var(--text); }
 .dropzone-sub { font-size: 14px; color: var(--muted); }
@@ -353,7 +355,7 @@ code, .mono {
   margin-top: 16px;
   padding: 12px 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--surface-2);
 }
 .filebar-name { font-size: 15px; font-weight: 600; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -367,7 +369,7 @@ code, .mono {
   gap: 14px;
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--surface-2);
   transition: background 170ms var(--ease), border-color 170ms var(--ease);
 }
@@ -380,7 +382,7 @@ code, .mono {
   min-width: 64px;
   text-align: center;
   padding: 4px 10px;
-  border-radius: 9999px;
+  border-radius: 0;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -408,7 +410,7 @@ code, .mono {
   gap: 14px;
   padding: 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--surface-2);
   transition: background 170ms var(--ease), border-color 170ms var(--ease);
 }
@@ -420,7 +422,7 @@ code, .mono {
   width: 64px;
   height: 64px;
   flex: none;
-  border-radius: 8px;
+  border-radius: 2px;
   object-fit: cover;
   background: var(--surface-3);
   border: 1px solid var(--border);
@@ -436,7 +438,7 @@ code, .mono {
   width: 100%;
   min-height: 44px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 2px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
@@ -449,7 +451,8 @@ code, .mono {
 .input:focus-visible, .textarea:focus-visible {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .input::placeholder, .textarea::placeholder { color: var(--muted); }
 .textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
@@ -461,7 +464,7 @@ code, .mono {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: 2px;
   border: 1px solid transparent;
   cursor: pointer;
   font-size: 15px;
@@ -471,7 +474,8 @@ code, .mono {
   transition: background 170ms var(--ease), border-color 170ms var(--ease);
 }
 .checkbox:hover { background: var(--surface-2); border-color: var(--border-hover); }
-.checkbox:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.checkbox:focus-within { border-color: var(--accent); outline: 2px solid var(--accent);
+  outline-offset: 2px; }
 .checkbox input[type="checkbox"] {
   width: 18px;
   height: 18px;
@@ -491,12 +495,12 @@ code, .mono {
   padding: 14px 16px;
   margin-bottom: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--surface-2);
 }
 .result-badge {
   padding: 6px 14px;
-  border-radius: 9999px;
+  border-radius: 0;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -509,7 +513,7 @@ code, .mono {
 /* ---- Progress bar ------------------------------------------------------- */
 .progress {
   height: 10px;
-  border-radius: 9999px;
+  border-radius: 0;
   background: var(--surface-2);
   border: 1px solid var(--border);
   overflow: hidden;
@@ -517,7 +521,7 @@ code, .mono {
 .progress-fill {
   height: 100%;
   background: var(--accent);
-  border-radius: 9999px;
+  border-radius: 0;
   width: 0%;
   transition: width 200ms var(--ease);
 }
@@ -531,7 +535,7 @@ code, .mono {
   gap: 10px;
   padding: 8px 12px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 2px;
   font-size: 14px;
   font-family: var(--mono);
 }
@@ -546,7 +550,7 @@ code, .mono {
   gap: 10px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 2px;
   margin-bottom: 8px;
   background: var(--surface-2);
   font-size: 14px;
@@ -561,7 +565,7 @@ code, .mono {
   width: 100%;
   min-height: 220px;
   padding: 14px;
-  border-radius: 10px;
+  border-radius: 2px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-secondary);
@@ -596,14 +600,13 @@ code, .mono {
 
 /* ---- Modals ------------------------------------------------------------- */
 dialog.modal {
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 2px solid var(--text);
+  border-radius: 0;
   background: var(--surface-1);
   color: var(--text);
   padding: 24px;
   max-width: 440px;
   width: calc(100% - 48px);
-  box-shadow: var(--shadow-card);
 }
 dialog.modal::backdrop { background: rgba(8, 10, 14, 0.72); }
 .modal-title { font-size: 20px; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 10px; }
@@ -618,13 +621,12 @@ dialog.modal::backdrop { background: rgba(8, 10, 14, 0.72); }
   transform: translateX(-50%);
   z-index: 60;
   padding: 12px 20px;
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--surface-3);
   color: var(--text);
-  border: 1px solid var(--border-hover);
+  border: 2px solid var(--text);
   font-size: 15px;
   font-weight: 600;
-  box-shadow: var(--shadow-card);
   max-width: calc(100vw - 48px);
 }
 .toast.error { border-color: var(--fail-border); background: var(--fail-bg); color: var(--fail); }

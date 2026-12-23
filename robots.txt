@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eaa.velvetjourneys.online/sitemap.xml

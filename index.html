@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com; style-src 'self' https://cdn.paddle.com; img-src 'self' data: blob:; font-src 'self'; frame-src https://buy.paddle.com https://checkout.paddle.com; connect-src https://checkout-service.paddle.com https://api.paddle.com; base-uri 'none'; object-src 'none'; form-action 'none'" />
   <title>EPUB Accessibility Studio — EU EAA 2026 Auto-Fixer</title>
   <meta name="description" content="Free 12-point EAA 2026 / EPUB Accessibility 1.1 audit and one-click EPUB auto-fixer. 100% browser-local, zero uploads." />
+  <link rel="canonical" href="https://eaa.velvetjourneys.online/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Velvet Studio" />
   <meta property="og:title" content="EPUB Accessibility Studio — EU EAA 2026 Auto-Fixer" />
@@ -20,6 +21,80 @@
   <meta name="twitter:image" content="https://eaa.velvetjourneys.online/og-preview.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "EPUB Accessibility Studio",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://eaa.velvetjourneys.online/",
+        "description": "100% browser-local EPUB 3 accessibility auditor and one-click auto-fixer for the European Accessibility Act (EU EAA 2026 / German BFSG, EPUB Accessibility 1.1 / WCAG 2.1 AA). Includes visual image alt-text editor, valid EPUB 3 repacking, and ONIX 3.0 Code List 196 export with zero uploads.",
+        "inLanguage": ["en", "de", "fr", "es", "it", "pl"],
+        "author": {
+          "@type": "Organization",
+          "name": "Velvet Studio",
+          "url": "https://destinations.velvetjourneys.online/work-with-me/"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Tier",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Unlimited 12-point EAA 2026 audits and 1 full EPUB 3 auto-fix with no signup."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Lifetime",
+            "price": "39",
+            "priceCurrency": "USD",
+            "description": "Unlimited EPUB fixes, batch ZIP up to 200 EPUBs with CSV report, and ONIX 3.0 Code List 196 export."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does EPUB Accessibility Studio upload my manuscripts to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All EPUB 3 parsing, thumbnail extraction, and repacking run 100% locally in your browser under a strict default-src 'none' Content Security Policy. Manuscripts never leave your machine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this different from Ace by DAISY or EPUBCheck?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ace by DAISY and EPUBCheck report errors without editing the file. EPUB Accessibility Studio runs 12 EAA 2026 checks and automatically patches content.opf, xml:lang/lang, empty titles, DPUB-ARIA roles, and visual image alt text, then repacks a valid EPUB 3 with uncompressed mimetype at entry #0."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it generate ONIX 3.0 Code List 196 and EU accessibility statements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It generates ONIX 3.0 Code List 196 XML snippets for Tolino, Libri, VLB, PublishDrive, and Ingram, plus a ready-to-host accessibility.html statement."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in Free vs Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlimited 12-point audits and 1 full EPUB auto-fix are free with no signup. The $39 one-time lifetime Pro license unlocks unlimited fixes, batch ZIP processing up to 200 EPUBs with CSV reporting, and ONIX 3.0 export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -234,6 +309,26 @@
       </div>
     </section>
   </main>
+
+  <section class="faq-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+    <details class="faq-item">
+      <summary>Does EPUB Accessibility Studio upload my manuscripts to a server?</summary>
+      <p>No. All EPUB 3 parsing, thumbnail extraction, and repacking run 100% locally in your browser under a strict <code>default-src 'none'</code> Content Security Policy. Manuscripts never leave your machine.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How is this different from Ace by DAISY or EPUBCheck?</summary>
+      <p>Ace by DAISY and EPUBCheck report errors without editing the file. EPUB Accessibility Studio runs 12 EAA 2026 checks and automatically patches <code>content.opf</code>, <code>xml:lang</code>/<code>lang</code>, empty titles, DPUB-ARIA roles, and visual image <code>alt</code> text, then repacks a valid EPUB 3 with uncompressed <code>mimetype</code> at entry #0.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does it generate ONIX 3.0 Code List 196 and EU accessibility statements?</summary>
+      <p>Yes. It generates ONIX 3.0 Code List 196 XML snippets for Tolino, Libri, VLB, PublishDrive, and Ingram, plus a ready-to-host <code>accessibility.html</code> statement.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is included in Free vs Pro?</summary>
+      <p>Unlimited 12-point audits and 1 full EPUB auto-fix are free with no signup. The $39 one-time lifetime Pro license unlocks unlimited fixes, batch ZIP processing up to 200 EPUBs with CSV reporting, and ONIX 3.0 export.</p>
+    </details>
+  </section>
 
   <footer class="footer">
     <div class="footer-inner">

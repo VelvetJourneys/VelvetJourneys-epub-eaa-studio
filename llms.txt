@@ -1,0 +1,23 @@
+# EPUB Accessibility Studio
+
+> 100% browser-local EPUB 3 accessibility auditor and one-click auto-fixer for the European Accessibility Act (EU EAA 2026 / German BFSG, EPUB Accessibility 1.1 / WCAG 2.1 AA). Zero file uploads, strict `default-src 'none'` CSP.
+
+- **URL:** https://eaa.velvetjourneys.online/
+- **Author:** Velvet Studio (https://destinations.velvetjourneys.online/work-with-me/)
+- **Languages:** English (en), German (de), French (fr), Spanish (es), Italian (it), Polish (pl)
+- **Privacy:** 100% client-side vanilla JavaScript; EPUB manuscripts never leave the user's browser.
+
+## What It Does
+- **12-Point EAA 2026 Audit:** Checks `mimetype` entry #0 (`STORE`), `container.xml`, `xml:lang`/`lang`, empty `<title>`, `schema:accessMode`, `schema:accessModeSufficient`, `schema:accessibilityFeature`, `schema:accessibilityHazard`, `schema:accessibilitySummary`, `dcterms:conformsTo`, heading level skips, and missing image `alt` text.
+- **Visual Image Alt-Text Editor:** Extracts embedded EPUB images locally as Blob thumbnails so publishers can edit `alt` text or mark decorative images in one list.
+- **Valid EPUB 3 Auto-Fixer & Repacker:** Patches `content.opf` idempotently (no duplicate XML declarations or meta tags), handles ZIP Data Descriptors (`flag & 0x0008`), adds DPUB-ARIA roles, and writes uncompressed `mimetype` as entry #0.
+- **ONIX 3.0 & EU Statement Kit:** Outputs ONIX 3.0 Code List 196 XML snippets (Tolino, Libri, VLB, PublishDrive, Ingram) and a ready-to-host `accessibility.html` statement.
+- **Verification:** Verified by 131 automated headless Chromium + Python `zipfile`/XML checks.
+
+## Pricing
+- **Free Tier:** Unlimited 12-point audits + 1 full EPUB 3 auto-fix (no signup).
+- **Pro Lifetime ($39 one-time):** Unlimited EPUB fixes, batch ZIP up to 200 EPUBs with formula-safe CSV report, and ONIX 3.0 Code List 196 export.
+
+## Related
+- Companion tool (TDMRep AI Opt-Out Studio): https://tdmrep.velvetjourneys.online/
+- Legal / Terms / Refund: https://eaa.velvetjourneys.online/legal.html
